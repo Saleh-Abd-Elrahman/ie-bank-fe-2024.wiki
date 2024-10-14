@@ -313,6 +313,105 @@ Infrastructure Deployment:
 | **MS-05**          | Regular backups should be scheduled to ensure minimal data loss in case of a system failure.        | Implemented   | UAT                      |
 
 
+## Software modelling
+
+### Entity Relationship(ER) Diagram
+
+### Local_db
+
+| **Key**         | **Value**   |
+|-----------------|-------------|
+| id              | INT(PK)     |
+| name            | VARCHAR(32) |
+| account_number  | VARCHAR(20) |
+| balance         | FLOAT       |
+| currency        | VARCHAR(1)  |
+| country         | VARCHAR(32) |
+| status          | VARCHAR(10) |
+| created_at      | DATETIME    |
+               
+
+### Data flow diagram
+
+1. External Entities
+   - User:
+      - Role: Interacts directly with the API to perform various account-related actions.
+      - Actions: Creating new accounts, managing existing accounts, updating account information, and deleting accounts as necessary.
+
+2. Processes/Account Management
+
+   - Create Account (POST /accounts):
+
+      - Function: Facilitates the creation of a new bank account.
+      - Attributes: Includes essential details such as name, currency, and country.
+
+   - Retrieve All Accounts (GET /accounts):
+
+      - Function: Fetches a comprehensive list of all bank accounts stored in the database.
+      - Usage: Enables users to view all existing accounts in the system.
+
+   - Retrieve a Specific Account (GET /accounts/{id}):
+
+      - Function: Retrieves detailed information for a specific account based on its unique identifier (ID).
+      - Usage: Allows users to access individual account details as needed.
+
+   - Update Account (PUT /accounts/{id}):
+
+      - Function: Updates the information of an existing account.
+      - Attributes: Allows modification of account details such as name, currency, and other relevant fields.
+
+   - Delete Account (DELETE /accounts/{id}):
+
+      - Function: Removes a specific account from the system.
+      - Outcome: Ensures that deleted accounts are no longer accessible or retrievable.
+
+3. Data Stores/PostgreSQL Database
+
+   - Purpose: Serves as the primary repository for all account-related information.
+   - Stored Data: Includes comprehensive details for each account, such as name, balance, currency, country, and status.
+   - Functionality: Manages data storage, retrieval, updates, and deletions to ensure data integrity and availability.
+
+![image](https://github.com/user-attachments/assets/bd2322c6-6f78-42b4-8e20-5c9f3ed95dff)
+
+
+### Use Case and Sequential Model
+
+1. Create Account
+
+| **Attribute**          | **Description**                                                                                                                                                                     |
+|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Use Case**           | Create Account                                                                                                                                                                      |
+| **Summary**            | A user can create a new bank account (name, currency, country)                                                                                                                    |
+| **Basic Flow**         | 1. The user accesses the "Create Account" form on the frontend.<br>2. The system requests the name, currency, and country details.<br>3. The user provides the required details.<br>4. The frontend sends the information to the backend API (POST /accounts).<br>5. The backend validates the data and creates the account in the database.<br>6. The backend responds with the newly created account details.<br>7. The frontend displays a confirmation message and updates the accounts list with the new account. |
+| **Alternative Flows**  | In step 5, if the required fields (name) are missing, the backend returns a 400 Bad Request error.                                                                                   |
+| **Preconditions**      | The user must have access to the account creation.                                                                                                                                 |
+| **Postconditions**     | The account is created in the system, and the user can now view it in the accounts list.                                                                                             |
+
+2. Delete Account
+
+| **Attribute**          | **Description**                                                                                                                                                                     |
+|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Use Case**           | Delete Account                                                                                                                                                                      |
+| **Summary**            | A user can delete a bank account, removing it from the database.                                                                                                                    |
+| **Basic Flow**         | 1. The user selects an account to delete from the accounts list.<br>2. The frontend sends a request to the backend API (DELETE /accounts/{id}).<br>3. The backend verifies the account ID and deletes the account from the database.<br>4. The backend responds with a success message.<br>5. The frontend displays and removes the account from the list. |
+| **Alternative Flows**  | None.                                                                                                                                                                                |
+| **Preconditions**      | The user must have access to delete the account.                                                                                                                                     |
+| **Postconditions**     | The account is removed from the system.                                                                                                                                              |
+
+3. Update Account
+
+| **Attribute**          | **Description**                                                                                                                                                                     |
+|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Use Case**           | Update Account                                                                                                                                                                      |
+| **Summary**            | A user can update an existing bank account by modifying the account’s name and/or country.                                                                                         |
+| **Basic Flow**         | 1. The user selects an existing account from the list.<br>2. The system displays the current account name and country for editing.<br>3. The user modifies the account's name and/or country.<br>4. The frontend sends the updated information to the backend API (PUT /accounts/{id}).<br>5. The backend validates the data and updates the account in the database.<br>6. The backend responds with the updated account details.<br>7. The frontend displays a confirmation message and updates the accounts list with the modified account. |
+| **Alternative Flows**  | In step 5, if the required fields (name) are missing, the backend returns a 400 Bad Request error.                                                                                   |
+| **Preconditions**      | The user must have access to modify the account.                                                                                                                                     |
+| **Postconditions**     | The account details are updated in the system.                                                                                                                                      |
+
+
+![image](https://github.com/user-attachments/assets/6c823fa7-dc63-439d-96ae-4d94a93725a2)
+
 
 ## Software Quality Assurance (SQA) requirements
 
