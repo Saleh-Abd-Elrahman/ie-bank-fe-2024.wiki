@@ -1,1 +1,152 @@
-Welcome to the ie-bank-fe-2024 wiki!
+## Introduction
+
+### Product Description
+
+IE Bank Corp is enhancing its bank account management system with an upgrade designed to introduce new features that improve user experience and streamline data management capabilities of the system.
+
+### Why the Software is Being Developed
+
+The primary goal of this upgrade is to improve the bank's account management capabilities by incorporating a "country" field into the account creation and administration processes. This addition aims to boost data accuracy and organization, facilitating better reporting and categorization. Additionally, the revamped homepage being implemented into the frontend of the system will serve as the central access point for users, enhancing both accessibility and navigation within the application.
+
+### Key Features and Capabilities
+
+1. “Country” Field Addition to Database: The system will now capture and store the country information for each bank account.
+2. Homepage Redesign: A redesigned homepage will be introduced, accessible through the root URL, which will direct users to the accounts page for easier navigation.
+
+### Objectives
+
+1. Improved Data Integrity: Incorporating the country field allows the system to manage accounts based on their geographical locations more effectively, enabling precise data segmentation and comprehensive reporting.
+2. Enhanced User Experience: The new homepage will provide a more intuitive and user-friendly interface, simplifying the navigation process for users.
+3. User Acceptance Testing (UAT): To verify that the new features align with business requirements and operate as intended, the system will undergo deployment in a UAT environment that replicates the production setting. 
+
+## Assumptions and Constrains
+
+### Assumptions
+
+1. Hardware and Software Platform Availability: It is expected that all necessary software platforms—Flask for the backend, Vue.js for the frontend, PostgreSQL for the database, and cloud services like Azure—will remain operational and accessible across different environments throughout the project duration.
+2. Technological Stability: The project assumes there will be no major technological disruptions during its timeline. Support for all currently used libraries and services, including Flask and PostgreSQL, will remain stable. Additionally, the software environment versions for the backend, frontend, and database will stay consistent throughout the project lifecycle.
+3. Personnel Availability: It is assumed that all required personnel, including developers, testers, business analysts, and system administrators, will be available to participate in the project. Furthermore, all team members are expected to possess the necessary technical skills, such as proficiency in Flask, Vue.js, PostgreSQL, and Azure App Services.
+4. Access to Specific Equipment: Teams will have uninterrupted access to any specific hardware needed for the project. Additionally, all essential tools for testing and various environment databases will be accessible and properly configured as required.
+5. Data Migration: The project assumes that any necessary data migration, including the handling of historical data prior to the addition of the "country" field, will be executed smoothly without significant issues.
+
+### Constrains - TO DOOOOOOOOOOO
+
+1. 
+
+
+## General System Description
+
+### System Context
+
+The system is divided into three main components: Frontend, Backend, and Database. Each component plays a crucial role in ensuring seamless interaction, data processing, and storage within the application.
+
+Frontend:
+* Functionality: The frontend acts as the bridge between the user and the system. Through a web-based interface, users can perform various actions such as creating, updating, and deleting bank accounts.
+* Interface: Communication between the frontend and backend is facilitated through HTTP requests, including GET, POST, PUT, and DELETE methods.
+* Technology Stack: The frontend is developed using the Vue.js JavaScript framework, ensuring a dynamic and responsive user experience.
+
+Backend:
+* Functionality: The backend is responsible for processing requests from the frontend, interacting with the database, and handling operations such as creating, retrieving, updating, and deleting bank accounts. It ensures that all business logic is executed correctly and efficiently.
+* Interface: The backend exposes RESTful API endpoints that the frontend interacts with. Communication with the database is managed using SQLAlchemy, enabling robust and secure data operations.
+* Technology Stack: Built with Flask (a Python framework), the backend leverages SQLAlchemy for database interactions, ensuring scalability and maintainability.
+
+Database (PostgreSQL):
+* Functionality: The PostgreSQL database serves as the central repository for all system data, including account details such as name, balance, currency, status, and country. It manages data storage, retrieval, and integrity.
+* Interface: The backend communicates with the database through SQL queries executed via SQLAlchemy, handling operations like inserting, updating, and deleting records efficiently.
+* Technology Stack: PostgreSQL, a robust relational database management system, is utilized to ensure reliable and scalable data management.
+
+### Infrastructure Architecture Design
+
+The project’s infrastructure is hosted on Microsoft Azure, maintaining a consistent setup across various environments (development, UAT, production) while allowing for environment-specific configurations.
+
+Infrastructure Components:
+
+1. Azure App Service (Frontend):
+
+  - Function: Hosts the frontend application, typically a Vue.js-based single-page application accessible to users via web browsers.
+  - Features: Scalable with auto-scaling capabilities to handle varying traffic loads.
+
+2. Azure App Service (Backend):
+
+  - Function: Hosts the Flask-based backend API, managing all incoming API requests from the frontend and performing CRUD operations on the database.
+  - Features: Integrated with Azure Application Insights for performance monitoring and error debugging.
+
+3. Azure Database for PostgreSQL:
+
+  - Function: Acts as the database backend, storing all user accounts and related data.
+  - Features: Supports vertical scaling for enhanced performance and geo-redundancy for increased availability.
+
+4. Azure Application Insights:
+
+  - Function: Provides comprehensive monitoring for backend services, offering telemetry, logging, and performance metrics to track application health and performance.
+
+Infrastructure Architecture Diagram:
+###ADDD HERE
+
+### Environments Design
+
+Local Development Environment:
+
+1. Purpose: Facilitates the development and testing of features locally, including the new country attribute, before deploying to the cloud.
+2. Components:
+   - Local PostgreSQL database (local.db)
+   - Flask running in development mode (FLASK_DEBUG=1, ENV=local)
+   - Vue.js development server
+   - Local environment configuration (NODE_ENV=local)
+
+
+Cloud Development Environment: 
+
+1. Purpose: Serves as a shared space for development and testing in the cloud.
+2. Components:
+   - Azure App Service (Frontend & Backend)
+   - Azure Database for PostgreSQL
+   - Application Insights for monitoring and debugging
+
+
+User Acceptance Test (UAT) Environment: 
+
+1. Purpose: Mirrors the production environment but is isolated for testing purposes, ensuring that the system functions as expected before deployment.
+2. Components:
+   - Azure App Service (Frontend & Backend)
+   - Separate Azure Database for PostgreSQL (distinct from production)
+   - Application Insights for monitoring and testing
+   - Configured with stricter policies (e.g., disabled debug mode)
+
+
+### Release Strategy
+
+The release strategy involves promoting code and infrastructure across different environments in a controlled manner, progressing from development to UAT and finally to production.
+
+Deployment Process:
+
+1. Local Development:
+
+   - Developers develop and test features locally.
+   - Once a feature is ready, code is pushed to a version control system (e.g., GitHub).
+
+2. CI/CD Pipeline:
+
+   - Utilize Azure DevOps or GitHub Actions to automatically deploy code changes to the development environment after successful unit and integration tests.
+
+3. User Acceptance Testing (UAT):
+
+   - Upon stabilizing the development environment, changes are promoted to the UAT environment.
+   - UAT testers validate that all features function as intended.
+
+
+4. Production Release:
+
+   - After UAT approval, the final code is promoted to the production environment.
+   - Infrastructure as Code (using Bicep) ensures consistent and automated provisioning of resources across all environments.
+
+
+Infrastructure Deployment:
+
+1. Bicep Files:
+   - Define and deploy infrastructure components (App Service, PostgreSQL) for each environment using Bicep, ensuring consistency and automation.
+
+2. Environment-Specific Parameters:
+   - Configuration details such as database credentials, API environments (ENV=prod or ENV=dev), and other environment-specific variables are managed through parameter files (e.g., dev.parameters.json, uat.parameters.json, prod.parameters.json).
+
+
