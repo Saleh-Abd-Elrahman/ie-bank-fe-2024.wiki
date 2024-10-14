@@ -387,6 +387,18 @@ Infrastructure Deployment:
 | **Preconditions**      | The user must have access to the account creation.                                                                                                                                 |
 | **Postconditions**     | The account is created in the system, and the user can now view it in the accounts list.                                                                                             |
 
+
+```mermaid
+flowchart TD
+    A[Open Webpage] --> B[Go to Accounts Page]
+    B --> C[Click on Create Account button]
+    C --> D[Enter Account Name]
+    D --> E[Enter Account Currency]
+    E --> F[Enter Account Country]
+    F --> G[Click Submit Button]
+    G --> H[Account Created ✔️]
+```
+
 2. Delete Account
 
 | **Attribute**          | **Description**                                                                                                                                                                     |
@@ -397,6 +409,15 @@ Infrastructure Deployment:
 | **Alternative Flows**  | None.                                                                                                                                                                                |
 | **Preconditions**      | The user must have access to delete the account.                                                                                                                                     |
 | **Postconditions**     | The account is removed from the system.                                                                                                                                              |
+
+
+```mermaid
+flowchart TD
+    A[Open Webpage] --> B[Go to Accounts Page]
+    B --> C[Click on the Delete Button Next to Desired Account]
+    C --> D[Account Deleted ❌]
+```
+
 
 3. Update Account
 
@@ -410,8 +431,14 @@ Infrastructure Deployment:
 | **Postconditions**     | The account details are updated in the system.                                                                                                                                      |
 
 
-![image](https://github.com/user-attachments/assets/6c823fa7-dc63-439d-96ae-4d94a93725a2)
-
+```mermaid
+flowchart TD
+    A[Open Webpage] --> B[Go to Accounts Page]
+    B --> C[Click on the Edit Button Next to Desired Account]
+    C --> D[Enter New Value]
+    D --> E[Click Update Button]
+    E --> F[Account Edited ✔️]
+```
 
 ## Software Quality Assurance (SQA) requirements
 
