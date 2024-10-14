@@ -123,7 +123,12 @@ Database (PostgreSQL):
 
 The project’s infrastructure is hosted on Microsoft Azure, maintaining a consistent setup across various environments (development, UAT, production) while allowing for environment-specific configurations.
 
-Infrastructure Components:
+### Infrastructure Architecture Diagram:
+
+![image](https://github.com/user-attachments/assets/2ae7695e-b5c5-46cf-af39-34f3bc294df3)
+
+
+### Infrastructure Components:
 
 1. Azure App Service (Frontend):
 
@@ -144,8 +149,6 @@ Infrastructure Components:
 
   - Function: Provides comprehensive monitoring for backend services, offering telemetry, logging, and performance metrics to track application health and performance.
 
-Infrastructure Architecture Diagram:
-###ADDD HERE
 
 ### Environments Design
 
@@ -212,6 +215,103 @@ Infrastructure Deployment:
 
 2. Environment-Specific Parameters:
    - Configuration details such as database credentials, API environments (ENV=prod or ENV=dev), and other environment-specific variables are managed through parameter files (e.g., dev.parameters.json, uat.parameters.json, prod.parameters.json).
+
+
+## Functional requirements
+
+| **Requirement ID** | **Description**                                     | **Engineering Algorithms/Business Rules**                        | **Source of Inputs**                       | **Range of Validity/Validation**                           | **Processing Requirements**                                            | **Outputs Required**                         | **Status**    |
+|--------------------|-----------------------------------------------------|------------------------------------------------------------------|--------------------------------------------|------------------------------------------------------------|------------------------------------------------------------------------|----------------------------------------------|---------------|
+| **FR-01**          | Allow users to create a new bank account             | Generates unique account number, sets balance to 0.0             | Manual data entry (name, currency, country) | Name must be non-empty; currency must be a valid code (€ or $) | Validate required fields, ensure currency is valid, log action          | New account details in JSON format            | Implemented   |
+| **FR-02**          | Allow users to retrieve all existing accounts        | None                                                             | None (GET request)                         | None                                                       | Fetch all accounts from database, handle errors                        | List of accounts in JSON format               | Implemented   |
+| **FR-03**          | Retrieve a single account by ID                      | None                                                             | Account ID (URL parameter)                 | Account ID must exist, return 404 if not found            | Fetch account by ID, log errors if not found                           | Account details in JSON format                | Implemented   |
+| **FR-04**          | Update existing account details                      | Updates specific fields (name)                                   | Manual data entry (name)                   | Name must be non-empty                                     | Validate inputs, ensure account exists, handle database errors          | Updated account details in JSON               | Implemented   |
+| **FR-05**          | Delete an account by ID                              | Deletes the account if it exists                                 | Account ID (URL parameter)                 | Account ID must exist, return 404 if not found            | Verify account existence, handle database errors                        | Deletion confirmation message                 | Implemented   |
+| **FR-06**          | Ensure unique account numbers                        | Randomly generates 20-digit account number                        | Automatically generated                   | Must not duplicate existing account numbers               | Check for uniqueness in database, retry if collision occurs             | Unique account number                         | Implemented   |
+| **FR-07**          | Display account balance                              | None                                                             | None (GET request)                         | Account ID must exist, balance must be non-negative       | Fetch balance from database, handle errors if account not found          | Account balance in JSON format                | Implemented   |
+| **FR-08**          | Provide error messages for missing fields            | Checks for missing required fields                               | Manual data entry (incomplete form)        | Fields must not be empty                                 | Validate required fields, return 400 Bad Request on errors               | Error message in JSON format                  | Implemented   |
+| **FR-09**          | Store account creation timestamps automatically      | Captures the time of account creation in the database            | Automatically set on account creation      | The timestamp must reflect the correct creation time      | Save timestamps as UTC format in the `created_at` field                  | Account creation time in JSON                 | Implemented   |
+| **FR-10**          | Display list of accounts on the accounts page        | Fetch all accounts and display in table format                   | GET request to API (`/accounts`)           | All accounts must be fetched from backend API             | Display accounts in a table format with details                          | Display accounts in a table format            | Implemented   |
+| **FR-11**          | Ensure account balance starts at 0.0                 | Automatically sets balance to 0.0 during account creation        | Automatically generated (on account creation) | Balance must be zero initially                          | Set balance to 0.0 during creation                                       | Account balance initialized to 0.0             | Implemented   |
+| **FR-12**          | Format account details for consistent API responses   | Structures the account data (ID, name, account number, balance, etc.) for API responses | Account data from the database             | All fields must be correctly populated before sending the response | Ensure all account fields (ID, name, balance, currency, etc.) are formatted before response | JSON response with structured account data      | Implemented   |
+| **FR-13**          | Return 404 for non-existent account deletions         | Ensures account exists before deletion                           | Account ID (URL parameter)                 | Account must exist, return 404 if not found               | Check existence, handle errors, rollback on failure                      | 404 error message                             | Implemented   |
+| **FR-14**          | Support account creation through POST API             | Validates input, saves new account to database                   | JSON payload (name, currency, country)     | Name and country must be non-empty; currency must be valid | Validate fields, log action, store in database                           | Created account details in JSON               | Implemented   |
+| **FR-15**          | Display homepage when users access the root URL       | Load homepage with welcome message                               | URL Access (`"/"`)                         | None                                                       | Serve the homepage component from frontend                                 | Display welcome message and navigation to accounts page | Implemented   |
+| **FR-16**          | Return appropriate HTTP status codes                 | Sends appropriate status codes (200, 400, 404) based on success or failure | API requests (POST, GET, PUT, DELETE)      | Must return correct status codes based on operation outcome | Validate operation success, return status codes accordingly              | HTTP status codes (200, 404, etc.)           | Implemented   |
+| **FR-17**          | Display confirmation on account deletion             | Sends confirmation message to frontend after account is deleted | Account deletion                           | None                                                       | Verify deletion success, log action                                       | Confirmation message                          | Implemented   |
+| **FR-18**          | Automatically set account status to "Active" when created | Sets the account status to "Active" by default when a new account is created | Automatically set during account creation   | Status must always be set to "Active" upon account creation | Ensure the status is initialized to "Active" during creation              | Status field set to "Active"                  | Implemented   |
+| **FR-19**          | Log database connection info in /skull route         | Returns the current database connection information              | None (GET request to `/skull`)             | Database info must be valid and accessible               | Return connection details like host, port, username                       | Display database connection info              | Implemented   |
+| **FR-20**          | Allow users to navigate to accounts page from homepage | Provide a navigation button from homepage                        | Button click on homepage                   | Button click must be valid and linked to accounts page   | Redirect to accounts page upon button click                               | Navigate to accounts page                     | Implemented   |
+
+
+## Non-Functional Requirements
+
+1. Security
+
+| **Security Requirement ID** | **Description**                                                                 | **Status**    | **Environment**                  |
+|-----------------------------|---------------------------------------------------------------------------------|---------------|----------------------------------|
+| **SEC-01**                  | Ensure that all communication between the frontend and backend is using TLS (HTTPS). | Implemented   | Development, UAT                 |
+| **SEC-02**                  | Ensure that database credentials and secrets are stored securely using GitHub secrets. | Implemented   | Development, UAT                 |
+| **SEC-03**                  | Logs should be stored securely and include access logs for tracking failed/successful login attempts. | In Progress   | Development, UAT, Production     |
+| **SEC-04**                  | Database connections should be secured, and only the backend server should have access to the database. | Implemented   | UAT                              |
+| **SEC-05**                  | Sensitive environment variables should not be hardcoded and should be managed securely. | Implemented   | Development, UAT                 |
+
+
+2. Availability and Reliability
+
+| **Requirement ID** | **Description**                                                              | **Status**      | **Environment**  |
+|--------------------|------------------------------------------------------------------------------|-----------------|------------------|
+| **AR-01**          | The system must maintain 99.9% availability during working hours             | In Progress     | Production       |
+| **AR-02**          | The system should support automatic backup server in case of a failure      | In Progress     | Production       |
+| **AR-03**          | Schedule maintenance windows for updates outside business hours             | Planned         | Production       |
+| **AR-04**          | Ensure the backend services (Flask API) auto-restart on failure             | Implemented     | Development, UAT |
+| **AR-05**          | The system should handle at least 1000 users                                | In Progress     | Production       |
+
+
+3. Recoverability
+
+| **Requirement ID** | **Description**                                                                 | **Status**    | **Environment**           |
+|--------------------|---------------------------------------------------------------------------------|---------------|---------------------------|
+| **RC-01**          | The system should support automatic database backups                           | In Progress   | Development, UAT, Production |
+| **RC-02**          | The system should be able to restore the latest database backup within 15 minutes of a disaster. | In Progress   | UAT, Production            |
+| **RC-03**          | Application recovery should occur within 10 minutes of failure.               | In Progress   | Development, UAT, Production |
+| **RC-04**          | Database backup integrity must be verified automatically                      | In Progress   | UAT, Production            |
+| **RC-05**          | The system should go back to the last stable state within 30 minutes in case of critical failures. | Planned       | UAT, Production            |
+
+
+4. Business Continuity
+
+| **Requirement ID** | **Description**                                                                         | **Status** | **Environment**          |
+|--------------------|-----------------------------------------------------------------------------------------|------------|--------------------------|
+| **BC-01**          | The system must support business continuity by switching to a failover environment.    | Planned    | Production               |
+| **BC-02**          | The system must ensure zero data loss for critical transactions in case of system failure. | Planned    | UAT, Production           |
+| **BC-03**          | Ensure critical business processes continue without disruption during a disaster.      | Planned    | Production               |
+| **BC-04**          | Test with real-time failover scenarios to ensure the system performs as expected.      | Planned    | UAT, Production           |
+| **BC-05**          | Maintain communication with users during a disaster to keep them informed about service status. | Planned    | UAT, Production           |
+
+
+
+5. Cost Management
+
+| **Requirement ID** | **Description**                                                                       | **Status**    | **Environment**       |
+|--------------------|---------------------------------------------------------------------------------------|---------------|-----------------------|
+| **CM-01**          | Optimize database size                                                                 | Implemented   | UAT                   |
+| **CM-02**          | Limit the number of environments running concurrently                                 | Implemented   | UAT, Development      |
+| **CM-03**          | Track and review cloud expenses monthly to ensure costs are under control.            | Implemented   | UAT, Development      |
+| **CM-04**          | Implement budgets and alerts for monthly cloud expenses.                             | In Progress   | UAT, Production       |
+| **CM-05**          | Use free-tier resources where applicable.                                            | Implemented   | Development           |
+
+
+
+6. System Maintenance and Support
+
+| **Requirement ID** | **Description**                                                                                     | **Status**    | **Environment**          |
+|--------------------|-----------------------------------------------------------------------------------------------------|---------------|--------------------------|
+| **MS-01**          | Application logs must be continuously monitored for errors and anomalies.                         | Implemented   | UAT                      |
+| **MS-02**          | The system must have alerts configured for downtime or critical failures.                          | In Progress   | UAT, Production           |
+| **MS-03**          | Users can report issues directly through a support page linked to the system.                      | Planned       | UAT, Production           |
+| **MS-04**          | Ensure all development environments are synced with production configurations for testing purposes. | In Progress   | Development, UAT          |
+| **MS-05**          | Regular backups should be scheduled to ensure minimal data loss in case of a system failure.        | Implemented   | UAT                      |
+
 
 
 ## Software Quality Assurance (SQA) requirements
