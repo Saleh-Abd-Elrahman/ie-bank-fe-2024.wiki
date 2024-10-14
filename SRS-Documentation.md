@@ -316,8 +316,6 @@ Infrastructure Deployment:
 ## Software modelling
 
 ### Entity Relationship(ER) Diagram
-
-### Local_db
  
 ```mermaid              
 erDiagram
