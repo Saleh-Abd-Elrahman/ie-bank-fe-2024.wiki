@@ -150,3 +150,102 @@ Infrastructure Deployment:
    - Configuration details such as database credentials, API environments (ENV=prod or ENV=dev), and other environment-specific variables are managed through parameter files (e.g., dev.parameters.json, uat.parameters.json, prod.parameters.json).
 
 
+## Software Quality Assurance (SQA) requirements
+
+### Test Plan
+
+The Test Plan outlines the strategies and methodologies to ensure the Bank Account Management System meets all functional, security, and performance requirements. The goal is to validate that both backend and frontend components operate seamlessly and follow the specified standards.
+
+### Testing Approach
+
+The comprehensive testing strategy for the Bank Account Management System encompasses multiple levels of testing to ensure robustness, security, and optimal performance. The approach includes:
+
+1. Unit Testing
+
+   - Objective: Validate individual components of the backend, such as database models and API routes, to ensure they function correctly in isolation.
+   - Scope: Focus on testing specific functions, methods, and classes within the backend codebase.
+
+2. Functional Testing
+
+   - Objective: Ensure that backend APIs perform as expected when handling various inputs and scenarios.
+   - Scope: Test API endpoints for correct responses, data handling, and business logic execution.
+
+3. Integration Testing
+
+   - Objective: Verify seamless interaction between the frontend and backend, ensuring that data flows correctly and interfaces communicate without issues.
+   - Scope: Test the end-to-end workflows, including data retrieval, submission, and updates across the system.
+
+4. User Acceptance Testing (UAT)
+
+   - Objective: Mimic the production environment to validate that the system meets all business requirements and stakeholder expectations.
+   - Scope: Conduct testing sessions with end-users to ensure functionality aligns with real-world use cases and requirements.
+
+### Testing Approach
+
+1. Pytest: Utilized for backend unit testing to ensure individual components function correctly.
+2. Postman: Employed for testing API endpoints, verifying responses, and simulating frontend interactions.
+3. GitHub Actions (CI/CD): Facilitates continuous testing and integration, automating the deployment pipeline.
+4. Azure Application Insights: Monitors system performance, tracks error logs, and provides telemetry data for ongoing performance assessments.
+
+### Tests to be Performed
+
+1. Backend Tests (Flask API)
+
+   - Unit Tests
+
+      - Model Validation:
+         - Ensure the Account model is created correctly with attributes such as name, balance, currency, country, and status.
+         - Verify that default values (e.g., balance = 0.0, status = Active) are appropriately assigned.
+      - Route Testing:
+         - POST /accounts: Confirm that accounts can be created successfully with valid data, including the new country field.
+         - GET /accounts: Validate that all accounts are accurately retrieved from the database.
+         - PUT /accounts/: Ensure that updates to account details (e.g., name, currency) are processed correctly.
+         - DELETE /accounts/: Verify that accounts are deleted properly and that attempting to retrieve a deleted account returns a 404 error.
+
+
+   - Error Handling Tests
+
+      - Future Implementation: Test scenarios involving missing fields, invalid data types, and incorrect HTTP methods to ensure the system handles errors gracefully.
+
+
+2. Frontend Tests (Vue.js)
+
+   - Functional Tests
+
+      - Create Account:
+         - Ensure the account creation form accurately captures name, currency, and country fields.
+         - Verify that newly created accounts are displayed correctly in the user interface.
+      - View Accounts:
+         - Confirm that all accounts are listed properly within the frontend table.
+         - Update Account:
+         - Test the “Edit Account” modal to ensure it updates account details as intended.
+      - Delete Account:
+         - Verify that deleting an account removes it from the UI and that the user receives a success notification.
+
+   - Validation Tests
+
+      - Ensure that required fields (name, currency, country) are validated before form submission.
+      - Test frontend error messages for scenarios involving invalid or missing data inputs.
+
+
+3. Integration Tests
+
+   - Frontend and Backend Interaction:
+      - Frontend Simulation: Use Postman to simulate frontend interactions by sending GET, POST, PUT, and DELETE requests to Flask API endpoints.
+      - Backend and Database Interaction: Confirm that the backend processes these requests correctly, interacts with the PostgreSQL database (e.g., creating or retrieving accounts), and returns expected responses.
+
+
+4. User Acceptance Testing (UAT)
+
+   - Environment: Conduct UAT in an environment that closely mirrors production to ensure realistic testing conditions.
+   - Key Validations:
+      - Account Creation: Verify the inclusion and functionality of the new country field.
+      - CRUD Operations: Ensure all Create, Read, Update, and Delete operations perform as expected.
+      - Error Handling and Security: Confirm that the system meets business requirements regarding error handling and adheres to security protocols.
+
+5. Current Coverage Insights
+
+![image](https://github.com/user-attachments/assets/3c9e5075-6492-44f0-8859-b61ebab51626)
+
+
+
