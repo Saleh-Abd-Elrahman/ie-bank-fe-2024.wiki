@@ -371,8 +371,22 @@ Infrastructure Deployment:
    - Stored Data: Includes comprehensive details for each account, such as name, balance, currency, country, and status.
    - Functionality: Manages data storage, retrieval, updates, and deletions to ensure data integrity and availability.
 
-![image](https://github.com/user-attachments/assets/bd2322c6-6f78-42b4-8e20-5c9f3ed95dff)
+```mermaid
+flowchart TD
+    user[User] -->|Create Account, Delete Account, Edit Account| process[Account Management System]
+    process -->|Success/Failure| user
+    process --> db[(Database)]
+    
+    subgraph Create Account Process
+        process -->|Enter Account Name & Currency| db
+        process -->|Select Account & New Value| db
+        process -->|Select Account| db
+        db -->|Account Edited| process
+        db -->|Account Created| process
+        db -->|Account Deleted| process
+    end
 
+```
 
 ### Use Case and Sequential Model
 
