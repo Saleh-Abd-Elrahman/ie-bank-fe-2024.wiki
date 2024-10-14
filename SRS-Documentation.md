@@ -318,18 +318,20 @@ Infrastructure Deployment:
 ### Entity Relationship(ER) Diagram
 
 ### Local_db
-
-| **Key**         | **Value**   |
-|-----------------|-------------|
-| id              | INT(PK)     |
-| name            | VARCHAR(32) |
-| account_number  | VARCHAR(20) |
-| balance         | FLOAT       |
-| currency        | VARCHAR(1)  |
-| country         | VARCHAR(32) |
-| status          | VARCHAR(10) |
-| created_at      | DATETIME    |
-               
+ 
+```mermaid              
+erDiagram
+    Local_db {
+        int id(PK)
+        varchar name
+        varchar account_number
+        float balance
+        varchar currency
+        varchar country
+        varchar status
+        datetime created_at
+    }
+```
 
 ### Data flow diagram
 
