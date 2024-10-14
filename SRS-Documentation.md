@@ -22,7 +22,7 @@ The primary goal of this upgrade is to improve the bank's account management cap
 2. Enhanced User Experience: The new homepage will provide a more intuitive and user-friendly interface, simplifying the navigation process for users.
 3. User Acceptance Testing (UAT): To verify that the new features align with business requirements and operate as intended, the system will undergo deployment in a UAT environment that replicates the production setting. 
 
-## Assumptions and Constrains
+## Assumptions and Constraints
 
 ### Assumptions
 
@@ -32,9 +32,70 @@ The primary goal of this upgrade is to improve the bank's account management cap
 4. Access to Specific Equipment: Teams will have uninterrupted access to any specific hardware needed for the project. Additionally, all essential tools for testing and various environment databases will be accessible and properly configured as required.
 5. Data Migration: The project assumes that any necessary data migration, including the handling of historical data prior to the addition of the "country" field, will be executed smoothly without significant issues.
 
-### Constrains - TO DOOOOOOOOOOO
+### Constraints
 
-1. 
+1. Standards Compliance
+
+   - Industry Standards: The solution must adhere to industry standards, including RESTful API design and the use of HTTPS for secure communications.
+   - Internal Standards: Compliance with IE Bank’s internal software architecture and database management standards is mandatory.
+   - Compatibility Requirements: The web application must be compatible with the following:
+      - Operating System: Linux-based servers running Ubuntu 22.04 LTS.
+      - Database: PostgreSQL Flexible Server on Azure, configured with 1 vCore, 2 GiB memory, and a maximum of 640 IOPS.
+      - Azure Services: Azure App Service Plan - B1.
+
+2. Project Schedule
+
+   - Analysis & Setup (September 1-7, 2024): Finalize requirements, set up environments (local and cloud), establish repositories, and configure CI/CD pipelines.
+   - Initial Development (September 8-14, 2024): Develop core backend APIs for CRUD operations and the frontend account management interface. Begin unit testing.
+   - Integration & Feature Completion (September 15-21, 2024): Complete all backend and frontend features and conduct integration tests to ensure seamless interaction between components.
+   - UAT Deployment & Testing (September 22-28, 2024): Deploy the system to the UAT environment on Azure, perform functional tests, and gather feedback from stakeholders.
+   - Bug Fixes & Final Testing (September 29-1, 2024): Address any identified bugs, perform final testing, and optimize system performance.
+   - Production Deployment (October 2-7, 2024): Finalize and execute the deployment to the production environment, ensuring system stability and readiness for use.
+
+
+3. Budget Constraints
+
+   - The project must operate within the allocated budget, ensuring that all expenses related to software, hardware, personnel, and other resources remain within the predefined financial limits.
+   - Estimated Costs Monthly:
+
+| Service       | Details       | Monthly Cost
+| ------------- | ------------- | -------------
+| App Service Plan | Azure App Service(Linux), using a B1(Basic) App Service Plan, estimated number of instances = 2, each instance for B1 has the specifications 1vCPU,1.75 GiB RAM, and 10Gb, cost of ~$55 per month per instance  | ~$110
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- | -----------
+| Azure Database  | PostgreSQl for being a flexible server, burstable, Standard_B1ms with specifications of 1 vCore, 2 GiB memory, 640 max iops, estimated number of instance = 2, cost of ~$13 per month per instance  | ~$26
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- | -----------
+| Total Monthly Cost  |   | ~$136
+
+
+4. Preferred Technologies
+
+   - Programming Languages:
+      - Backend: Must be developed using Node.js with Express.js as the web framework.
+      - Frontend: Must use either React or Vue.js, consistent with existing development standards.
+      - Note: Deviations from these technologies are not permitted to maintain consistency with the existing codebase.
+   - Development Tools:
+      - Version Control: GitHub using the GitHub flow model.
+      - CI/CD Pipelines: Azure DevOps.
+      - Monitoring: Azure Application Insights.
+
+   - These tools must align with IE Bank’s current development workflow to ensure smooth integration with existing processes and toolchains.
+
+5. Security Requirements
+
+   - Compliance: The system must comply with all relevant security requirements, including the handling of sensitive user information (e.g., account data) in accordance with GDPR and other applicable regulations.
+   - Data Encryption: All data must be encrypted both in transit (using HTTPS) and at rest.
+   - Authentication and Authorization: Strict enforcement of user authentication and authorization through industry-standard protocols such as OAuth is required.
+
+6. Potential Risks
+
+   - Time Overruns: Delays in development or testing phases may jeopardize meeting UAT or production deployment deadlines.
+   - Integration Failures: Challenges in integrating the new "country" field into the existing data model could result in data inconsistencies or database errors.
+   - User Resistance: Stakeholders or end-users may reject the new features during UAT, necessitating revisions that could impact the project timeline.
+
+7. Policy and Regulation Compliance 
+
+   - Ensuring that the system adheres to internal policies, data protection laws, and user privacy regulations is critical. The introduction of the "country" field requires compliance with region-specific regulations, especially for international customers, and may impose limitations on data storage and handling practices.
+
 
 
 ## General System Description
