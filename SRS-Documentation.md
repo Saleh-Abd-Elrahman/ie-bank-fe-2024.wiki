@@ -6,12 +6,15 @@ IE Bank Corp is enhancing its bank account management system with an upgrade des
 
 ### Why the Software is Being Developed
 
-The primary goal of this upgrade is to improve the bank's account management capabilities by incorporating a "country" field into the account creation and administration processes. This addition aims to boost data accuracy and organization, facilitating better reporting and categorization. Additionally, the revamped homepage being implemented into the frontend of the system will serve as the central access point for users, enhancing both accessibility and navigation within the application.
+The primary goal of this upgrade is to improve the bank's account management capabilities by incorporating a "country" field into the account creation and administration processes. This addition aims to boost data accuracy and organization, facilitating better reporting and categorization. Additionally, the revamped homepage being implemented into the frontend of the system will serve as the central access point for users, enhancing both accessibility and navigation within the application. The upgrade also aims to allow the system the capabilities to deploy automatically, deploy to multiple testing environments before deploying to production, and have code protection practices implemented.
 
 ### Key Features and Capabilities
 
 1. “Country” Field Addition to Database: The system will now capture and store the country information for each bank account.
 2. Homepage Redesign: A redesigned homepage will be introduced, accessible through the root URL, which will direct users to the accounts page for easier navigation.
+3. Adding more functional tests to HTTP methods in the backend, and adjusting existing unit tests to fit new requirements.
+4. Adding branch protection to all the repositories to prevent direct pushes to the main branch.
+5. Deploying to multiple development and user-acceptance testing environments before deploying to production.
 
 ### Objectives
 
